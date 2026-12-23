@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:">
+  <title>Commandeer</title>
+  <link rel="stylesheet" href="../node_modules/@xterm/xterm/css/xterm.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside>
+    <h1>Repositories</h1>
+    <ul id="repos"></ul>
+    <p id="notice" role="status" hidden></p>
+    <button id="add" type="button">Add repositories</button>
+  </aside>
+
+  <main>
+    <header id="header" hidden>
+      <div class="where">
+        <h2 id="title"></h2>
+        <p id="path"></p>
+      </div>
+      <button id="clear" type="button">Clear</button>
+      <button id="restart" type="button">Restart shell</button>
+    </header>
+    <div id="terminals"></div>
+    <div id="empty">
+      <h2 id="empty-title"></h2>
+      <p id="empty-text"></p>
+    </div>
+  </main>
+
+  <script src="../node_modules/@xterm/xterm/lib/xterm.js"></script>
+  <script src="../node_modules/@xterm/addon-fit/lib/addon-fit.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

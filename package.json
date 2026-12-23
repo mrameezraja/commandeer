@@ -1,0 +1,55 @@
+{
+  "name": "commandeer",
+  "productName": "Commandeer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Git repositories on the left, a real shell for each on the right.",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^38.8.6",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "node-pty": "^1.1.0"
+  },
+  "author": "Commandeer",
+  "build": {
+    "appId": "local.repo-shell",
+    "productName": "Commandeer",
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "shell-theme.ps1",
+      "renderer/**",
+      "node_modules/**",
+      "!**/*.pdb",
+      "!**/*.map",
+      "!node_modules/node-pty/{deps,src,third_party}/**"
+    ],
+    "asarUnpack": [
+      "shell-theme.ps1",
+      "node_modules/node-pty/**"
+    ],
+    "win": {
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "artifactName": "Commandeer-Setup.exe"
+    }
+  }
+}
